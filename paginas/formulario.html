@@ -1,0 +1,45 @@
+<!-- Contact Form Modal -->
+<div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <h3 id="modalTitle">Cuéntanos tu proyecto</h3>
+        <p class="modal-sub">Cuentanos sobre tu idea y te contactaremos a la brevedad.</p>
+        <form id="contactForm" novalidate>
+            <div class="form-group" id="grp-nombre">
+                <label for="inp-nombre">Nombre completo *</label>
+                <input type="text" id="inp-nombre" name="nombre" placeholder="Juan Pérez" autocomplete="name">
+                <span class="err-msg">Ingresa tu nombre.</span>
+            </div>
+            <div class="form-group" id="grp-edad">
+                <label for="inp-edad">Edad *</label>
+                <input type="number" id="inp-edad" placeholder="30" min="1" max="120">
+                <span class="err-msg">Ingresa una edad válida (1–120).</span>
+            </div>
+            <div class="form-group" id="grp-correo">
+                <label for="inp-correo">Correo electrónico *</label>
+                <input type="email" id="inp-correo" name="correo" placeholder="juan@empresa.com" autocomplete="email">
+                <span class="err-msg">Ingresa un correo válido.</span>
+            </div>
+            <div class="form-group" id="grp-tel">
+                <label for="inp-tel">Teléfono (10 dígitos) *</label>
+                <input type="tel" id="inp-tel" name="telefono" placeholder="5512345678" maxlength="10" autocomplete="tel">
+                <span class="err-msg">Ingresa exactamente 10 dígitos numéricos.</span>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="btn-submit">Enviar solicitud</button>
+                <button type="button" class="btn-cancel" onclick="closeContactForm()">Cancelar</button>
+            </div>
+        </form>
+        <div class="modal-success" id="modalSuccess"style="display:none;">
+            <div class="success-icon">✅</div>
+            <h4>¡Solicitud enviada!</h4>
+            <p>Nos pondremos en contacto contigo a la brevedad.</p>
+            <div id="responseBox" style="margin-top:1rem;text-align:left;background:#0a0f1e;border:1px solid #1e2d4a;border-radius:8px;padding:0.75rem;">
+                <span style="font-size:0.75rem;color:#8892a4;">Respuesta del servidor:</span>
+                <pre id="responseData" style="margin:0.4rem 0 0;font-size:0.78rem;color:#00d4ff;white-space:pre-wrap;word-break:break-all;"></pre>
+            </div>
+        </div>
+        <div id="submitError" style="display:none;margin-top:1rem;padding:0.75rem;background:rgba(239,68,68,0.1);border:1px solid #ef4444;border-radius:8px;color:#ef4444;font-size:0.85rem;text-align:center;">
+            No se pudo conectar con el servidor. Intenta de nuevo.
+        </div>
+    </div>
+</div>
